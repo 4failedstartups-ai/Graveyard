@@ -141,12 +141,15 @@ a.ul-card h3::before{content:counter(ex,decimal-leading-zero);display:block;font
 
 @media(prefers-reduced-motion:reduce){.gz-yard,.gz-stone path:first-child,.gz-fl,.gz-glow,.gz-mist,.gz-lifebar i,.gz-col i,.gz-stamp,.gz-slip,.gz-dots i,.gz-obit.swap>*,.ul-hero .ul-btn::after{animation:none!important}.gz-yard{opacity:1}.gz-cause .bar i{transform:none;transition:none}.gz-cause .vic{transition:none}}
 
-/* Useful Startups home card */
-.gz-us{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:36px 40px;border:1px solid var(--paper);border-radius:4px;background:var(--paper);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:8px 8px 0 -1px rgba(34,30,26,.14);transition:transform .25s var(--ease),box-shadow .25s}
-.gz-us::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at 85% 0,rgba(227,174,69,.22),transparent 65%);pointer-events:none}
-.gz-us:hover{transform:translate(-2px,-2px);box-shadow:11px 11px 0 -1px rgba(34,30,26,.2)}
-.gz-us h2{color:var(--ink);font-size:clamp(24px,3.2vw,36px);margin:6px 0 10px;max-width:16em}
-.gz-us .ul-eyebrow{color:#E3AE45}.gz-us .ul-lead{color:rgba(232,225,211,.78);max-width:34em;margin:0}
-.gz-us-cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 13px var(--mono);white-space:nowrap}
-.gz-us-cta i{font-style:normal;transition:transform .25s var(--ease)}.gz-us:hover .gz-us-cta i{transform:translateX(5px)}
-@media(max-width:700px){.gz-us{padding:26px}}
+/* Oak Sprouts family (home) */
+.gz-fam-h{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,40px);line-height:1.12;margin:8px 0 30px;max-width:19em;color:var(--paper)}
+.gz-fam{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gz-fc{--acc:#8C3B2E;position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 26px 22px;border:1px solid var(--rule);border-top:3px solid var(--acc);border-radius:4px;background:rgba(255,255,255,.28);color:var(--paper);text-decoration:none;box-shadow:6px 6px 0 -1px rgba(34,30,26,.10);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.gz-fc:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 -1px rgba(34,30,26,.16)}
+.gz-fc.here{background:rgba(140,59,46,.06)}.gz-fc.us{--acc:#3F7D4E}.gz-fc.sd{--acc:#B9801A}
+.gz-fc .tag{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.gz-fc h3{font:500 26px/1.1 var(--serif);margin:0;color:var(--paper)}
+.gz-fc p{color:var(--dim);font-size:15px;line-height:1.6;margin:0;flex:1}
+.gz-fc .go{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:600 13px var(--mono);color:var(--paper)}
+.gz-fc .go i{font-style:normal;transition:transform .25s var(--ease)}.gz-fc:hover .go i{transform:translateX(5px)}
+@media(max-width:900px){.gz-fam{grid-template-columns:1fr}}
