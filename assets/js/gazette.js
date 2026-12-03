@@ -35,6 +35,17 @@ function yard(hero){
 }
 
 /* ---------- main ---------- */
+// The Oak Sprouts family: this site, Useful Startups and StartupDuniya. Links come from Settings.
+function family(S){
+  const u=(k,d)=>{const v=String(S&&S[k]||"").trim();return /^https?:\/\//i.test(v)?v:d};
+  const sites=[
+    {cls:"here",tag:"You are here",name:"Failed Startups",txt:"The Indian startups that didn't make it: what they raised, how long they lasted and why they folded.",href:"graveyard.html",cta:"Browse the ledger"},
+    {cls:"us",tag:"Sister site",name:"Useful Startups",txt:"A ledger of Indian startups that are alive, useful and growing. The opposite side of this story.",href:u("usefulstartups_url","https://usefulstartups.com/"),cta:"Explore Useful Startups",ext:1},
+    {cls:"sd",tag:"Sister site",name:"StartupDuniya",txt:"India's startup world, mapped: startups, angel investors, VCs, incubators, schemes and banks in one place.",href:u("startupduniya_url","https://startuphub.team-oaksprouts.workers.dev/"),cta:"Explore StartupDuniya",ext:1}];
+  const sec=document.createElement("section");sec.className="ul-sec";
+  sec.innerHTML=`<div class="ul-wrap"><div class="ul-eyebrow">The Oak Sprouts family</div><h2 class="gz-fam-h">Learn from failures. Find what works. Explore the whole ecosystem.</h2><div class="gz-fam rv">${sites.map(s=>`<a class="gz-fc ${s.cls}" href="${esc(s.href)}"${s.ext?' target="_blank" rel="noopener"':""}><span class="tag">${esc(s.tag)}</span><h3>${esc(s.name)}</h3><p>${esc(s.txt)}</p><span class="go">${esc(s.cta)} <i>→</i></span></a>`).join("")}</div></div>`;
+  return sec;
+}
 function home(rows,S,root){
   const hero=$(".ul-hero",root||document);if(hero)yard(hero);
   const wrap=$("#gzAnchor");if(!wrap)return;
@@ -42,8 +53,7 @@ function home(rows,S,root){
   const html=rows&&rows.length?front(rows)+autopsy(rows)+wall(rows)+where():"";
   const box=document.createElement("div");box.id="gzRoot";box.innerHTML=html;
   (sec&&sec.parentNode?sec.parentNode:wrap.parentNode).insertBefore(box,sec||wrap);
-  const us=document.createElement("section");us.className="ul-sec";us.innerHTML=`<div class="ul-wrap"><a class="gz-us rv" href="https://usefulstartups.com/" target="_blank" rel="noopener"><div><div class="ul-eyebrow">The other side of the story</div><h2>Want to see startups that actually work?</h2><p class="ul-lead">Failed Startups shows what went wrong. Useful Startups is the opposite: a ledger of Indian startups that are alive, useful and growing.</p></div><span class="gz-us-cta">Explore Useful Startups <i>→</i></span></a></div>`;
-  wrap.parentNode.insertBefore(us,wrap);
+  wrap.parentNode.insertBefore(family(S),wrap);
   const sup=document.createElement("section");sup.className="ul-sec gz-supsec";sup.id="support";
   sup.innerHTML=`<div class="ul-wrap"><div id="gzSupport"></div></div>`;wrap.parentNode.insertBefore(sup,wrap);
   if(rows&&rows.length){wireFront(rows);wireAutopsy(rows);wireWall(rows)}
