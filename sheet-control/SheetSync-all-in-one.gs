@@ -793,6 +793,7 @@ function fsAutoOn() {
   ScriptApp.newTrigger('fsOnEdit').forSpreadsheet(ss).onEdit().create();
   ScriptApp.newTrigger('fsOnChange').forSpreadsheet(ss).onChange().create();
   ScriptApp.newTrigger('fsPeriodic').timeBased().everyMinutes(30).create();
+  fsEnsureKeepAliveTrigger();                     // 16-KeepAlive.gs: daily database ping
   fsSay('Auto-publish is ON.\nEvery edit goes live within seconds. Every 30 minutes the Missed Searches and Submissions tabs refresh by themselves.\n\nTo remove a startup from the site: set Visible to No (or delete its row).');
 }
 
@@ -879,6 +880,7 @@ function onOpen() {
     .addItem('Load everything FROM Supabase (first-time / reset)…', 'fsMenuLoadAll')
     .addItem('Turn auto-publish OFF', 'fsAutoOff')
     .addItem('Test connection', 'fsMenuTest')
+    .addItem('Check keep-alive (database ping)', 'fsMenuKeepAlive')
     .addToUi();
 }
 
@@ -1024,5 +1026,40 @@ function verify_(d) {
     CacheService.getScriptCache().remove('top5');
   } finally { lock.releaseLock(); }
   return { ok: true, top: top5_() };
+}
+
+/* ====================== 16-KeepAlive.gs ====================== */
+/**
+ * KeepAlive: touches the Supabase database once a day so a free project is never paused for inactivity.
+ * Part of the Failed Startups Sheet control script (see SETUP.md and docs/KEEPALIVE.md).
+ *
+ * This is a second safety net next to the GitHub job (.github/workflows/keepalive.yml). Either one alone is enough;
+ * with both, one of them failing or being switched off does no harm.
+ * "3. Turn auto-publish ON" installs the daily trigger. The menu item "Check keep-alive" installs it if missing,
+ * pings now, and shows when it last ran.
+ */
+function fsKeepAlive() {
+  var p = PropertiesService.getScriptProperties(), when = new Date().toISOString();
+  try {
+    fsReq('get', 'site_settings?key=eq.keepalive&select=key&limit=1');
+    p.setProperty('KEEPALIVE_LAST', when + '  OK');
+  } catch (e) {
+    p.setProperty('KEEPALIVE_LAST', when + '  FAILED: ' + String(e.message).slice(0, 140));
+    throw e;                       // a failed trigger run makes Google email you about it
+  }
+}
+
+function fsEnsureKeepAliveTrigger() {
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'fsKeepAlive'; });
+  if (!has) ScriptApp.newTrigger('fsKeepAlive').timeBased().everyDays(1).atHour(6).create();
+  return !has;
+}
+
+function fsMenuKeepAlive() {
+  var made = fsEnsureKeepAliveTrigger(), msg;
+  try { fsKeepAlive(); msg = 'Database ping worked just now.'; }
+  catch (e) { msg = 'Database ping FAILED: ' + e.message + '\n(Check "1. Connect to Supabase" and that the project is not paused.)'; }
+  fsSay(msg + '\n\nDaily automatic ping: ' + (made ? 'was missing, now installed (runs about 6 am every day).' : 'installed (runs about 6 am every day).') +
+    '\nLast recorded run: ' + (fsProp('KEEPALIVE_LAST') || 'none yet'));
 }
 

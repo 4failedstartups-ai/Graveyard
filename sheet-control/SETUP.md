@@ -47,6 +47,8 @@ The same URL will serve Buy Me a Beer later: paste it into `support_api_url` too
 - Hide a startup: set `Visible` to `No`. Deleting a row also removes it from the site (hidden, not erased, in Supabase).
 - `Funding Amount` is free text ("$3.2M", "₹4 Cr"). The script converts it to a number. To override, add a `Funding USD` column.
 - Optional extra columns on the startup tab: `Source URL`, `Funding USD`, `Notes (private)`.
+- Sister-site links and the top announcement are Settings rows: `oaksprouts_url`, `usefulstartups_url`, `startupduniya_url` (change the StartupDuniya address here when you get your own domain) and `show_announcement` (`yes` / `no`). Add them as new rows in the Settings tab; if a row is missing the site uses its built-in default.
+- Keep-alive for the free database: `docs/KEEPALIVE.md`. Menu > Check keep-alive.
 - "Not available" as a Failure Reason is shown on the card but not counted in any statistic.
 
 ## Good to know
