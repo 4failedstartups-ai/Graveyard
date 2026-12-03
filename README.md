@@ -22,5 +22,6 @@ tools/            helper scripts (seed builder, Apps Script all-in-one builder)
 ```
 
 - Edit content in the Google Sheet: see `sheet-control/SETUP.md`.
+- Keeping the free database awake: `docs/KEEPALIVE.md`.
 - Add `?debug` to any page address to see which data sources loaded.
 - Buy Me a Beer: `docs/SUPPORT-SETUP.md` (Razorpay not set up yet).
